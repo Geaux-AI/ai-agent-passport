@@ -61,4 +61,4 @@ These don't need an AI model. `run_ai.py`, `run_more.py` and `ai_watcher.py` use
 
 ## Credits
 
-Project by Diego Ontiveros. Claude wrote most of the code.
+Project by Diego Ontiveros, built with Claude.

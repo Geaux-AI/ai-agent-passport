@@ -1,7 +1,4 @@
-"""Run with: python3 -m unittest -v
-
-Claude wrote the setup and tests 1, 4, 5 and 6. Diego completed tests 2 and 3 with help from Claude.
-"""
+"""Tests for the guard. Run with: python3 -m unittest -v"""
 import copy
 import unittest
 

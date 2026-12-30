@@ -1,6 +1,6 @@
 """The gate. The agent asks it for every action, and only the gate can touch the site.
 
-Claude wrote this file. The yes/no decision comes from rules.py, which is Diego's.
+The yes/no decision comes from rules.py.
 """
 import time
 

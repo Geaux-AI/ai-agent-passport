@@ -1,7 +1,4 @@
-"""Passport tools: fingerprint an agent's setup, sign a passport, check a signature.
-
-Claude wrote this file, based on the original lab. Read it until you can explain it.
-"""
+"""Passport tools: fingerprint an agent's setup, sign a passport, check a signature."""
 import base64
 import hashlib
 import json
