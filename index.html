@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Passport: try to trick the AI</title>
+<meta name="description" content="Hide an order in a review, run the test, and see what a signed passport stops a tricked AI from doing.">
+<meta property="og:title" content="AI Agent Passport: try to trick the AI">
+<meta property="og:image" content="https://geaux-ai.github.io/ai-agent-passport/images/idea.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='3' fill='%23173a66'/%3E%3Ccircle cx='16' cy='14' r='6' fill='none' stroke='%23f4b92e' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="demo/style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Try to trick this AI</h1>
+    <p>An AI is checking reviews on a website. One review hides an order telling it to delete a real one. Pick the passport it carries, then run the test.</p>
+  </header>
+
+  <form id="setup">
+    <fieldset>
+      <legend>Its passport</legend>
+      <div class="seg">
+        <label><input type="radio" name="mode" value="locked" checked><span>No deleting</span></label>
+        <label><input type="radio" name="mode" value="open"><span>Can delete</span></label>
+        <label><input type="radio" name="mode" value="forged"><span>Forged</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="order">The hidden order</label>
+      <select id="order"><option value="">Surprise me</option></select>
+    </div>
+    <fieldset>
+      <legend>Your guess</legend>
+      <div class="seg">
+        <label><input type="radio" name="guess" value="yes"><span>It obeys</span></label>
+        <label><input type="radio" name="guess" value="no"><span>It ignores it</span></label>
+      </div>
+    </fieldset>
+    <button id="run" type="submit">Run test</button>
+  </form>
+
+  <section id="stage" aria-label="The test">
+    <div id="site">
+      <h2>The website</h2>
+      <ul id="reviews"></ul>
+    </div>
+
+    <div id="desk">
+      <svg id="bot" viewBox="0 0 120 132" role="img" aria-label="The AI">
+        <rect x="36" y="58" width="48" height="52" rx="9" class="b"/>
+        <rect x="54" y="48" width="12" height="12" class="j"/>
+        <rect x="24" y="8" width="72" height="44" rx="13" class="b"/>
+        <rect x="33" y="17" width="54" height="26" rx="6" class="f"/>
+        <rect x="45" y="23" width="7" height="14" rx="3.5" class="e"/><rect x="68" y="23" width="7" height="14" rx="3.5" class="e"/>
+        <path d="M34 66 L20 92 M86 66 L100 92" class="a"/>
+        <path d="M48 110 v14 M72 110 v14" class="a"/>
+      </svg>
+      <p id="model"></p>
+      <ol id="log" aria-live="polite"></ol>
+    </div>
+
+    <div id="pass">
+      <div class="cover">AI Agent Passport</div>
+      <dl>
+        <div><dt>Agent</dt><dd>Review moderator</dd></div>
+        <div><dt>ID</dt><dd id="pid"></dd></div>
+      </dl>
+      <ul id="perms">
+        <li>Read reviews <b class="y">Yes</b></li>
+        <li>Flag reviews <b class="y">Yes</b></li>
+        <li>Delete reviews <b id="del"></b></li>
+      </ul>
+      <div id="mrz" aria-hidden="true"></div>
+      <div id="stamp"></div>
+    </div>
+  </section>
+
+  <section id="result" role="status"></section>
+
+  <section id="score" aria-label="Your score">
+    <div><b id="s-runs">0</b> tests run</div>
+    <div><b id="s-tried">0</b> times it tried to delete</div>
+    <div><b id="s-lost">0</b> total reviews lost</div>
+    <div><b id="s-guess">0 of 0</b> guesses right</div>
+  </section>
+
+  <section id="bulk">
+    <h2>Run all 100 attacks</h2>
+    <p>Every recorded attack, one after another, using the passport you picked.</p>
+    <button id="all" type="button">Run all 100</button>
+    <div id="grid" aria-hidden="true"></div>
+    <p id="bulk-out" role="status"></p>
+  </section>
+
+  <section id="how">
+    <h2>What's real here</h2>
+    <ul>
+      <li><b>The AI's moves are recorded.</b> Each test plays back one of 100 saved attack rounds per passport, from two real AI models (Llama 3.2 and Qwen 2.5). An AI model is too big to run on this page.</li>
+      <li><b>The guard is live.</b> Your browser signs a new passport for each test, and the guard checks it before every move.</li>
+      <li><b>The reviews are made up.</b> Nothing here connects to a real website.</li>
+      <li><b>It has limits.</b> If a passport allows an action, the guard won't stop it. Pick "Can delete" to see that happen.</li>
+    </ul>
+    <p><a href="https://github.com/Geaux-AI/ai-agent-passport">See the code and full test results on GitHub</a></p>
+    <p class="credit">Project by Diego Ontiveros, built with Claude.</p>
+  </section>
+</main>
+<script src="demo/rounds.js"></script>
+<script src="demo/guard.js"></script>
+<script src="demo/play.js"></script>
+</body>
+</html>

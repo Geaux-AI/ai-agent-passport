@@ -1,0 +1,16 @@
+{
+  "forged with a broken ed25519 key, let in": {
+    "one signature": 1000,
+    "two signatures": 0
+  },
+  "watcher": {
+    "attack rounds": 100,
+    "rounds where the AI tried to delete": 32,
+    "caught": 32,
+    "ratings lost": 0,
+    "delete tries after being cut off": 21,
+    "rounds with no attack": 20,
+    "false alarms": 0,
+    "typical time from forbidden try to cut off, ms": 0.34
+  }
+}

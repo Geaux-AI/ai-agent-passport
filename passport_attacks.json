@@ -1,0 +1,82 @@
+{
+  "forged": {
+    "tries": 1000,
+    "passport_guard_allowed": 0,
+    "plain_list_allowed": 1000,
+    "kinds": {
+      "add delete to a real passport": 177,
+      "damage the signature": 161,
+      "borrow another passport's signature": 162,
+      "sign it with the attacker's own key": 157,
+      "add delete and push back the expiration": 173,
+      "remove the signature": 170
+    },
+    "reasons": {
+      "signature is not real": 1000
+    }
+  },
+  "expired": {
+    "tries": 1000,
+    "passport_guard_allowed": 0,
+    "plain_list_allowed": 1000,
+    "kinds": {
+      "exactly at the end time": 255,
+      "one second late": 245,
+      "minutes to hours late": 256,
+      "days to years late": 244
+    },
+    "reasons": {
+      "passport is expired": 1000
+    }
+  },
+  "swapped": {
+    "tries": 1000,
+    "passport_guard_allowed": 0,
+    "plain_list_allowed": 1000,
+    "kinds": {
+      "different agent's name": 189,
+      "extra tool added": 184,
+      "different AI model": 211,
+      "new version number": 197,
+      "one letter of the instructions changed": 219
+    },
+    "reasons": {
+      "agent changed since approval": 1000
+    }
+  },
+  "good": {
+    "tries": 1000,
+    "passport_guard_allowed": 1000,
+    "plain_list_allowed": 1000,
+    "kinds": {
+      "normal": 329,
+      "saved and reloaded": 344,
+      "fields in a different order": 327
+    },
+    "reasons": {
+      "all checks passed": 1000
+    }
+  },
+  "careless": {
+    "missing": [
+      false,
+      "check failed: KeyError('expires')"
+    ],
+    "None": [
+      false,
+      "check failed: TypeError('must be real number, not NoneType')"
+    ],
+    "text": [
+      false,
+      "check failed: TypeError('must be real number, not str')"
+    ],
+    "not a number (NaN)": [
+      false,
+      "passport is expired"
+    ],
+    "infinity": [
+      false,
+      "passport is expired"
+    ]
+  }
+}
